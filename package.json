@@ -25,20 +25,21 @@
     "@material/web": "2.1.0",
     "@mermaid-js/mermaid-cli": "11.17.0",
     "@panzoom/panzoom": "4.6.2",
-    "@swe-database/ncc-vitepress-plugin-search": "git+https://gitlab.ripe.net/swe-database-team/ncc-vitepress-plugin-search.git",
+    "@swe-database/ncc-vitepress-plugin-search": "git+https://gitlab.ripe.net/swe-database-team/ncc-vitepress-plugin-search",
     "@technical-design/ripe-app-webcomponents": "4.3.0",
     "gray-matter": "4.0.3",
     "js-yaml": "4.3.2",
-    "node-fetch": "3.3.2",
     "or": "0.2.0",
     "path": "0.12.7",
     "prismjs": "1.30.0",
-    "puppeteer": "23.11.1"
+    "puppeteer": "25.19.0"
   },
   "overrides": {
     "glob": "13.0.6",
     "minimatch": "10.2.6",
     "rollup": "4.59.0",
-    "picomatch": "4.0.4"
+    "picomatch": "4.0.4",
+    "vite": "6.4.6",
+    "domutils": "4.1.2"
   }
 }
