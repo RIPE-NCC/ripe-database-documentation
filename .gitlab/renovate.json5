@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "timezone": "Europe/Amsterdam",
+  //Create a schedule for renovate to run on weekdays (1-5) between 9 and 10 AM (Amsterdam time)
+  "schedule": [
+    "* 9-10 * * 1-5"
+  ],
+  "prConcurrentLimit": 5,
+  "rangeStrategy": "bump",
+  "vulnerabilityAlerts": {
+    "prConcurrentLimit": 0
+  },
+  "packageRules": [
+    {
+      "description": "Auto-merge and auto-approve non-major updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true,
+      "autoApprove": true,
+      // Branches become renovate/automerge
+      "additionalBranchPrefix": "automerge/",
+      // Combine all these updates into one MR
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major",
+      "recreateWhen": "auto"
+    },
+    {
+      "description": "Major updates: open an MR, but never auto-merge or auto-approve",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "autoApprove": false
+    }
+  ]
+}
