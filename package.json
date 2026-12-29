@@ -27,7 +27,7 @@
     "@panzoom/panzoom": "4.6.2",
     "@swe-database/ncc-vitepress-plugin-search": "git+https://gitlab.ripe.net/swe-database-team/ncc-vitepress-plugin-search",
     "@technical-design/ripe-app-webcomponents": "4.3.0",
-    "gray-matter": "4.0.3",
+    "front-matter": "4.0.2",
     "js-yaml": "4.3.2",
     "or": "0.2.0",
     "path": "0.12.7",
