@@ -50,8 +50,8 @@ build:
   before_script:
     - echo -n $CI_JOB_TOKEN | docker login -u gitlab-ci-token --password-stdin $CI_REGISTRY || (echo "Docker login failed" && exit 1)
   script:
-    # Create and use buildx for improved building
-    - docker buildx create --use --name builder --driver docker-container
+    # Unique name, as concurrent jobs can share a Docker daemon
+    - docker buildx create --use --name builder-$CI_JOB_ID --driver docker-container
 
     # Build and load image
     - |
@@ -86,7 +86,7 @@ build:
       - docs-components/
     expire_in: 1 day
   after_script:
-    - docker buildx rm builder || true
+    - docker buildx rm builder-$CI_JOB_ID || true
 
 # The repository itself has no source code, so the template's `exists` rule never creates the job.
 # It scans the docs-components sources exported by the build job instead.
