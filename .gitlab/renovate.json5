@@ -9,10 +9,19 @@
   ],
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
+  // Renovate can only read vulnerability alerts from GitHub, not from the GitLab vulnerability report, so use osv.dev
+  "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "prConcurrentLimit": 0
   },
   "packageRules": [
+    {
+      "description": "Wait before updating to a new npm release, as updates are deployed to prod automatically (security fixes do not wait)",
+      "matchDatasources": ["npm"],
+      // Internal packages
+      "matchPackageNames": ["!@technical-design/**"],
+      "minimumReleaseAge": "3 days"
+    },
     {
       "description": "Auto-merge and auto-approve non-major updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
